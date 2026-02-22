@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LingoRoots - South Asian Language Learning</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>LingoRoots</h1>
+        <p class="subtitle">Learn Telugu, Tamil, Malayalam, Kannada, Hindi, and Punjabi by mastering letters, words, then practice.</p>
+      </div>
+      <div class="streak-card">
+        <span>Total sessions</span>
+        <strong id="session-value">0</strong>
+      </div>
+    </header>
+
+    <section class="dashboard">
+      <article class="card">
+        <h2>Choose a language</h2>
+        <div id="language-grid" class="language-grid"></div>
+      </article>
+      <article class="card progress-card">
+        <h2>Overall progress</h2>
+        <div class="meter">
+          <div id="overall-progress" class="meter-fill"></div>
+        </div>
+        <p id="progress-text">0% complete</p>
+      </article>
+    </section>
+
+    <main id="lesson-panel" class="card lesson-panel hidden" aria-live="polite">
+      <div class="lesson-header">
+        <div>
+          <h2 id="lesson-title"></h2>
+          <p id="lesson-mode"></p>
+        </div>
+        <button id="close-lesson" class="ghost-btn">Exit</button>
+      </div>
+
+      <div class="meter lesson-meter">
+        <div id="lesson-progress" class="meter-fill"></div>
+      </div>
+
+      <section id="challenge-body" class="challenge-body"></section>
+
+      <footer class="lesson-footer">
+        <button id="next-btn" class="primary-btn" disabled>Continue</button>
+      </footer>
+    </main>
+
+    <section class="card quick-actions">
+      <h2>Learning path</h2>
+      <ul>
+        <li><strong>Step 1:</strong> Learn core letters and sounds.</li>
+        <li><strong>Step 2:</strong> Learn beginner words with meaning.</li>
+        <li><strong>Step 3:</strong> Practice read, write, and speak drills.</li>
+        <li><strong>Anytime:</strong> Repeat lessons immediately with no daily limit.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
