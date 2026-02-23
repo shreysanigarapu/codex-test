@@ -85,22 +85,35 @@ const languageSeed = [
   }
 ];
 
+function buildReadChoices(letters) {
+  const options = letters.map((letter) => letter.sound);
+  return [...new Set(options)].slice(0, 3);
+}
+
 const languages = languageSeed.map((language) => ({
   ...language,
   lessons: [
     { mode: "Letters", prompt: `Learn the core letters in ${language.label}.`, letters: language.letters },
     { mode: "Words", prompt: `Learn useful starter words in ${language.label}.`, words: language.words },
-    { mode: "Read", prompt: `What sound does '${language.letters[0].glyph}' make?`, choices: [language.letters[0].sound, "ra", "ta"], answer: language.letters[0].sound },
+    { mode: "Read", prompt: `What sound does '${language.letters[0].glyph}' make?`, choices: buildReadChoices(language.letters), answer: language.letters[0].sound },
     { mode: "Write", prompt: `Type the transliteration for '${language.words[0].native}'`, answer: language.words[0].transliteration },
     { mode: "Speak", prompt: `Say: ${language.words[1].native} (${language.words[1].transliteration}). Tap 'I spoke it' when done.` }
   ]
 }));
 
+function sanitizeStats(rawStats) {
+  const stats = rawStats && typeof rawStats === "object" ? { ...rawStats } : {};
+  if (typeof stats.totalSessions !== "number") {
+    stats.totalSessions = Number(stats.totalSessions || 0);
+  }
+  return stats;
+}
+
 const state = {
   activeLanguage: null,
   lessonIndex: 0,
   unlocked: false,
-  stats: JSON.parse(localStorage.getItem("lingoroots-progress") || "{}")
+  stats: sanitizeStats(JSON.parse(localStorage.getItem("lingoroots-progress") || "{}"))
 };
 
 const languageGrid = document.getElementById("language-grid");

@@ -76,7 +76,7 @@ h1, h2 { margin: 0; }
 
 .language-btn small { color: var(--soft); }
 
-.streak-card {
+.session-card {
   background: #ecffef;
   border: 1px solid #c8f1cf;
   border-radius: 12px;
